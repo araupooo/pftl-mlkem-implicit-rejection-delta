@@ -1,0 +1,20 @@
+Accept-path vs reject-path decapsulation timing
+host: htch-runtime
+cpu: AMD EPYC 9D64 88-Core Processor
+python: 3.12.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+timing: time.perf_counter_ns around one decapsulation; accept = valid ct, reject = ct[0] low bit flipped
+liboqs-python faulthandler is disabled
+--- liboqs backend (C) ---
+liboqs version: 0.16.0
+order: NON-INTERLEAVED (all accepts, then all rejects) -- method demonstration only; phase ordering can manufacture a spurious difference, so this run is not gated on its interval
+liboqs ML-KEM-512 accept: n=10000 mean=17376ns median=15903ns stdev=10115ns p95=22484ns p99=41842ns min=15573ns max=386971ns
+liboqs ML-KEM-512 reject: n=10000 mean=18861ns median=15944ns stdev=63551ns p95=25899ns p99=44828ns min=15543ns max=6331202ns
+liboqs ML-KEM-512 diff (accept-reject): mean=-1485ns median=-41ns 95% CI [-2747, -224]ns 95% CI half-width (1.96*SE)=1261ns -> MEASURED DIFFERENCE (see interval)
+liboqs ML-KEM-768 accept: n=10000 mean=28437ns median=22944ns stdev=53535ns p95=37997ns p99=58477ns min=22404ns max=3114835ns
+liboqs ML-KEM-768 reject: n=10000 mean=25051ns median=22810ns stdev=19699ns p95=33371ns p99=50846ns min=22434ns max=1781755ns
+liboqs ML-KEM-768 diff (accept-reject): mean=+3386ns median=+134ns 95% CI [+2268, +4504]ns 95% CI half-width (1.96*SE)=1118ns -> MEASURED DIFFERENCE (see interval)
+liboqs ML-KEM-1024 accept: n=10000 mean=42089ns median=29995ns stdev=177116ns p95=47081ns p99=98478ns min=29174ns max=11423525ns
+liboqs ML-KEM-1024 reject: n=10000 mean=32903ns median=29865ns stdev=49944ns p95=44166ns p99=68513ns min=29184ns max=4308626ns
+liboqs ML-KEM-1024 diff (accept-reject): mean=+9186ns median=+130ns 95% CI [+5579, +12793]ns 95% CI half-width (1.96*SE)=3607ns -> MEASURED DIFFERENCE (see interval)
+RESULT: PASS (non-interleaved demonstration run; compare its intervals with the interleaved run -- any difference here is a phase-order artefact, not an implementation finding)

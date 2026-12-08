@@ -1,0 +1,9 @@
+Missing-FO-check detector (adversarial ciphertexts that decrypt to a chosen message but fail re-encryption)
+ML-KEM-512: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-768: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-1024: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-1024 partial-compare (first 1536 bytes) control: tail mutations accepted=23/32 (correct full-length comparator accepts 0/32 -- see script (b))
+RESULT: PASS

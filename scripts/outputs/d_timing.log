@@ -1,0 +1,38 @@
+Accept-path vs reject-path decapsulation timing
+host: htch-runtime
+cpu: AMD EPYC 9D64 88-Core Processor
+python: 3.12.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+timing: time.perf_counter_ns around one decapsulation; accept = valid ct, reject = ct[0] low bit flipped
+liboqs-python faulthandler is disabled
+--- liboqs backend (C) ---
+liboqs version: 0.16.0
+order: accept/reject interleaved in seeded random order (random.Random(0xC0FFEE)) to cancel drift between phases
+liboqs ML-KEM-512 accept: n=10000 mean=23032ns median=16690ns stdev=78045ns p95=29674ns p99=64226ns min=15483ns max=3755126ns
+liboqs ML-KEM-512 reject: n=10000 mean=23620ns median=16144ns stdev=155200ns p95=30506ns p99=63816ns min=15503ns max=14362186ns
+liboqs ML-KEM-512 diff (accept-reject): mean=-588ns median=+546ns 95% CI [-3993, +2817]ns 95% CI half-width (1.96*SE)=3405ns -> NO MEASURABLE DIFFERENCE
+liboqs ML-KEM-768 accept: n=10000 mean=29987ns median=22684ns stdev=50162ns p95=48613ns p99=96315ns min=22233ns max=3188565ns
+liboqs ML-KEM-768 reject: n=10000 mean=34236ns median=22664ns stdev=354810ns p95=48362ns p99=90415ns min=22273ns max=30007647ns
+liboqs ML-KEM-768 diff (accept-reject): mean=-4250ns median=+20ns 95% CI [-11273, +2774]ns 95% CI half-width (1.96*SE)=7023ns -> NO MEASURABLE DIFFERENCE
+liboqs ML-KEM-1024 accept: n=10000 mean=36560ns median=29985ns stdev=29800ns p95=57586ns p99=77807ns min=29154ns max=1871940ns
+liboqs ML-KEM-1024 reject: n=10000 mean=37259ns median=29985ns stdev=46461ns p95=57396ns p99=85698ns min=29224ns max=2250297ns
+liboqs ML-KEM-1024 diff (accept-reject): mean=-699ns median=+0ns 95% CI [-1781, +383]ns 95% CI half-width (1.96*SE)=1082ns -> NO MEASURABLE DIFFERENCE
+--- clean-room Python backend (mlkem.py) ---
+order: accept/reject interleaved in seeded random order
+python ML-KEM-512 accept: n=100 mean=15764575ns median=14911820ns stdev=1982083ns p95=21079347ns p99=21299537ns min=14096747ns max=23596455ns
+python ML-KEM-512 reject: n=100 mean=15693027ns median=14755250ns stdev=2397336ns p95=20126917ns p99=25517027ns min=14076677ns max=26863958ns
+python ML-KEM-512 diff (accept-reject): mean=+71548ns median=+156570ns 95% CI [-538131, +681227]ns 95% CI half-width (1.96*SE)=609679ns -> NO MEASURABLE DIFFERENCE
+python ML-KEM-768 accept: n=100 mean=22197447ns median=21528836ns stdev=2049324ns p95=25628624ns p99=29882628ns min=20300168ns max=32973027ns
+python ML-KEM-768 reject: n=100 mean=22150690ns median=21663087ns stdev=2103768ns p95=24525378ns p99=29834066ns min=20365375ns max=36367321ns
+python ML-KEM-768 diff (accept-reject): mean=+46756ns median=-134252ns 95% CI [-528882, +622395]ns 95% CI half-width (1.96*SE)=575639ns -> NO MEASURABLE DIFFERENCE
+python ML-KEM-1024 accept: n=100 mean=32964922ns median=30493100ns stdev=5319997ns p95=43070191ns p99=44354348ns min=27982046ns max=46074140ns
+python ML-KEM-1024 reject: n=100 mean=31813279ns median=30527712ns stdev=4017573ns p95=42011712ns p99=43021387ns min=27755416ns max=44702952ns
+python ML-KEM-1024 diff (accept-reject): mean=+1151644ns median=-34612ns 95% CI [-155006, +2458293]ns 95% CI half-width (1.96*SE)=1306649ns -> NO MEASURABLE DIFFERENCE
+--- binary check: binary-check/run_mlkem_native_1024 ---
+poly_frommsg functions found: ['PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg']
+PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg @ 0x6d10: 81 instructions, 1 conditional/unconditional branches, 0 cmov
+  branch: 6e06:	0f 85 4c ff ff ff    	jne    6d58 <PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg+0x48>
+    branch at 6e06 targets 6d58 (BACKWARD); condition: cmp    %rdx,%r12
+    VERIFIED fixed-trip loop: %rdx advances by +$0x10 per iteration (no other write to it in the body); bound %r12 = %rdi+512 (incoming + constant); counter starts at %rdi (incoming); bound - start = +512 (constant); 32 trips
+  OK: no secret-dependent branch in PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg @ 0x6d10 (every conditional branch verified as a fixed-trip loop bound)
+RESULT: PASS

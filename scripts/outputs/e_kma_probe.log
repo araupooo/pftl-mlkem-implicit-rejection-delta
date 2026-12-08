@@ -1,0 +1,8 @@
+Lab key-mismatch probe (Shao et al. baseline-comparison, CPA setting)
+CBD eta1=3 distribution over {-3..3}: {-3: 0.0156, -2: 0.0938, -1: 0.2344, 0: 0.3125, 1: 0.2344, 2: 0.0938, 3: 0.0156}
+entropy H = 2.3334 bits/coefficient; Huffman expected length = 2.3750 queries/coefficient (lower bound on queries)
+static key: ML-KEM-512, seed d=00..1f, z=a5*32 (lab key only)
+Part 1 (CPA oracle): recovered 256/256 coefficients of s[0], wrong=0, recovery queries=624, total oracle queries=625 (recovery + 1 baseline), queries/coefficient=2.438 (recovery queries only), queries/bit=1.045 (Huffman bound 2.375 queries/coefficient, entropy 2.333 bits)
+Part 2 (CCA decapsulation, FO on): 5/5 coefficient probes yielded 5 distinct outputs (all J(z||c)); the equality comparison reveals nothing
+Part 3 (fresh key per query): recovered values agreed with the baseline key's true coefficients on 6/32 coefficients (chance expectation 7.5: the all-different path always guesses -1, and -1 has CBD probability 15/64; the oracle answers refer to a different secret on every query, so no coefficient is actually recovered)
+RESULT: PASS

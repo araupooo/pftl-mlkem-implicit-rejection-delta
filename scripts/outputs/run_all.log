@@ -1,0 +1,207 @@
+===== a_kat_verify =====
+ML-KEM clean-room harness (FIPS 203 Algorithms 16-18) vs published vectors
+vectors dir: ../vectors
+  ACVP-ML-KEM-encapDecap-FIPS203-expectedResults.json  sha256=47709884b4d8b462f5fa7de8b5f88a06b9a774e223c55f32c004351c65fcf122
+  ACVP-ML-KEM-encapDecap-FIPS203-prompt.json  sha256=ace9bd00814c71c9b1043438533c28c81f57b880d795ff1ab0d0b5a5edc2f29d
+  ACVP-ML-KEM-keyGen-FIPS203-expectedResults.json  sha256=f88e02c023e01202529f4701fcfd81426ba6a074c0d2a64df044fbadf01e170f
+  ACVP-ML-KEM-keyGen-FIPS203-prompt.json  sha256=41fba17a98bd1f1964b0aadc5ea0c719a25c2a147a953a8671e55a5008363fec
+  KAT-kat_MLKEM_1024.rsp  sha256=ed23c551c53761649a2dd9573eda2f49f58285675d639fe8c0d585e21f37896c
+  KAT-kat_MLKEM_512.rsp  sha256=783106e35afb1ab9aba557630f5380f3ffa40b83abfbe75a03059b5986702017
+  KAT-kat_MLKEM_768.rsp  sha256=6ecab47c229a80b85afd8e9b1b76e604317b2505ac35382b0e288116e1ba860a
+  wycheproof-mlkem_1024_encaps_test.json  sha256=da41e8daf57e40a6b334a722e3f56067817352f5583fdb2434da1a2cd611358e
+  wycheproof-mlkem_1024_keygen_seed_test.json  sha256=cd9241bf5d65a78e005866ea2c660615c17f50caa9afc2b96fd1573cc65617b5
+  wycheproof-mlkem_1024_semi_expanded_decaps_test.json  sha256=a4a7c88152df3d8d4b3f33aad584167dfaff67195cfde08aac4b981030b4d05c
+  wycheproof-mlkem_1024_test.json  sha256=17c5b764d78c05522f1980fcb41d82add573f11de5d13004ae0b83bf46d9c43a
+  wycheproof-mlkem_512_encaps_test.json  sha256=85a69664f2e8243f5085f01fb22f9635b100b16a8935cf2b2ac94c127511a20c
+  wycheproof-mlkem_512_keygen_seed_test.json  sha256=877ae6f5550d0e802086e5812bdbd23c16afa31cd3bff9669cd9661d3fbf2d85
+  wycheproof-mlkem_512_semi_expanded_decaps_test.json  sha256=bb90c7997dc3695e52882608b7c79675a012c031dd50dc08e76c4775a762ad14
+  wycheproof-mlkem_512_test.json  sha256=18bc5455d5bf8226b3ab1d1deb51f3ed7c44b3d90039eb25416d40fa77e76f20
+  wycheproof-mlkem_768_encaps_test.json  sha256=9d4381f94c40853bba430245b94968b7390d9175aacd9f1ae4e250a71c78b713
+  wycheproof-mlkem_768_keygen_seed_test.json  sha256=fde5abe284396f4cb3c4610b90d680f0b57782e94c3365c97aee59e24881ebe4
+  wycheproof-mlkem_768_semi_expanded_decaps_test.json  sha256=e4438ab7d4dd7b6ace7165e45aeed4403082f981f86300c8369f69d3d071060a
+  wycheproof-mlkem_768_test.json  sha256=c59c067ae794c343df575dd90f6f7458f51881b11a22d6e9d8677c8d9ee21e90
+ACVP keyGen: 75 cases checked
+ACVP-decap-512-tc76: REJECT case (expected k == J(z||c))
+ACVP-decap-512-tc78: REJECT case (expected k == J(z||c))
+ACVP-decap-512-tc79: REJECT case (expected k == J(z||c))
+ACVP-decap-512-tc82: REJECT case (expected k == J(z||c))
+ACVP-decap-512-tc83: REJECT case (expected k == J(z||c))
+ACVP-decap-768-tc87: REJECT case (expected k == J(z||c))
+ACVP-decap-768-tc90: REJECT case (expected k == J(z||c))
+ACVP-decap-768-tc91: REJECT case (expected k == J(z||c))
+ACVP-decap-768-tc93: REJECT case (expected k == J(z||c))
+ACVP-decap-768-tc95: REJECT case (expected k == J(z||c))
+ACVP-decap-1024-tc97: REJECT case (expected k == J(z||c))
+ACVP-decap-1024-tc100: REJECT case (expected k == J(z||c))
+ACVP-decap-1024-tc102: REJECT case (expected k == J(z||c))
+ACVP-decap-1024-tc103: REJECT case (expected k == J(z||c))
+ACVP-decap-1024-tc105: REJECT case (expected k == J(z||c))
+ACVP encapDecap: 75 encap, 30 decap (15 accept cases, 15 reject cases by J(z||c) classification), 60 key-check cases
+ACVP-reject example ML-KEM-512 tc1: c[0] flipped -> K' = edcbe6d50ac0adc0c0e8f0ffb041700f4bf06c02d5541de3627417cb836d39fb (== J(z||c), full 32 bytes)
+Reject path (fresh valid cts, both ends flipped): 150 cases
+Wycheproof keygen_seed: 300 cases checked
+KAT .rsp: 3000 entries checked (keygen + encap + decap each)
+checks passed: 9720
+checks failed: 0
+RESULT: PASS
+run_all: a_kat_verify PASS
+===== b_tail_mutation_sweep =====
+Tail-mutation sweep: every byte position, low bit flipped
+Correct comparator: full-length FIPS 203 Alg. 18 step 9
+ML-KEM-512: ct_len=768 positions tested=768 rejected=768 accepted=0 wrong=0
+  CONTROL NEON-half ML-KEM-512: accepted positions=333, of which in unchecked tail (>=384): 333 (first 5: [384, 385, 387, 388, 389])
+  DETECTOR OK: NEON control accepts 333 tail mutations on ML-KEM-512 (unchecked tail starts at byte 384)
+ML-KEM-768: ct_len=1088 positions tested=1088 rejected=1088 accepted=0 wrong=0
+  CONTROL NEON-half ML-KEM-768: accepted positions=461, of which in unchecked tail (>=544): 461 (first 5: [544, 545, 547, 548, 549])
+  DETECTOR OK: NEON control accepts 461 tail mutations on ML-KEM-768 (unchecked tail starts at byte 544)
+ML-KEM-1024: ct_len=1568 positions tested=1568 rejected=1568 accepted=0 wrong=0
+  CONTROL AVX2-tail-1536 ML-KEM-1024: accepted positions=24, of which in unchecked tail (>=1536): 24 (first 5: [1537, 1538, 1539, 1540, 1542])
+  CONTROL NEON-half ML-KEM-1024: accepted positions=571, of which in unchecked tail (>=784): 571 (first 5: [784, 786, 787, 788, 790])
+  DETECTOR OK: AVX2 control accepts 24 tail mutations (bytes 1536-1567); correct comparator accepts none there
+  DETECTOR OK: NEON control accepts 571 tail mutations on ML-KEM-1024 (unchecked tail starts at byte 784)
+RESULT: PASS
+run_all: b_tail_mutation_sweep PASS
+===== c_input_check_battery =====
+FIPS 203 section 7.2 / 7.3 input-check battery
+vectors dir: ../vectors
+liboqs-python faulthandler is disabled
+PyCryptodome / liboqs are optional here; they are exercised when importable (e.g. under the earlier pack's venv).
+  liboqs valid-key control ML-KEM-512: 133/133 valid eks accepted
+ML-KEM-512: invalid_ek=128 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=7 not_rejected=0
+  liboqs valid-key control ML-KEM-768: 133/133 valid eks accepted
+ML-KEM-768: invalid_ek=132 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=8 not_rejected=0
+  liboqs valid-key control ML-KEM-1024: 133/133 valid eks accepted
+ML-KEM-1024: invalid_ek=136 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=9 not_rejected=0
+RESULT: PASS (clean-room checks)
+run_all: c_input_check_battery PASS
+===== d_timing =====
+Accept-path vs reject-path decapsulation timing
+host: htch-runtime
+cpu: AMD EPYC 9D25 126-Core Processor
+python: 3.12.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+timing: time.perf_counter_ns around one decapsulation; accept = valid ct, reject = ct[0] low bit flipped
+liboqs-python faulthandler is disabled
+--- liboqs backend (C) ---
+liboqs version: 0.16.0
+order: accept/reject interleaved in seeded random order (random.Random(0xC0FFEE)) to cancel drift between phases
+liboqs ML-KEM-512 accept: n=10000 mean=16244ns median=14903ns stdev=10373ns p95=18438ns p99=35123ns min=14732ns max=480921ns
+liboqs ML-KEM-512 reject: n=10000 mean=16304ns median=14912ns stdev=22927ns p95=18368ns p99=32839ns min=14722ns max=2189681ns
+liboqs ML-KEM-512 diff (accept-reject): mean=-60ns median=-9ns 95% CI [-553, +433]ns 95% CI half-width (1.96*SE)=493ns -> NO MEASURABLE DIFFERENCE
+liboqs ML-KEM-768 accept: n=10000 mean=23215ns median=21682ns stdev=10548ns p95=29905ns p99=51226ns min=21452ns max=611737ns
+liboqs ML-KEM-768 reject: n=10000 mean=23040ns median=21683ns stdev=7641ns p95=30025ns p99=46580ns min=21472ns max=451026ns
+liboqs ML-KEM-768 diff (accept-reject): mean=+175ns median=-1ns 95% CI [-80, +430]ns 95% CI half-width (1.96*SE)=255ns -> NO MEASURABLE DIFFERENCE
+liboqs ML-KEM-1024 accept: n=10000 mean=30172ns median=28273ns stdev=32662ns p95=37656ns p99=50666ns min=28032ns max=3188148ns
+liboqs ML-KEM-1024 reject: n=10000 mean=30454ns median=28273ns stdev=34117ns p95=37576ns p99=51387ns min=28012ns max=2913777ns
+liboqs ML-KEM-1024 diff (accept-reject): mean=-282ns median=+0ns 95% CI [-1208, +644]ns 95% CI half-width (1.96*SE)=926ns -> NO MEASURABLE DIFFERENCE
+--- clean-room Python backend (mlkem.py) ---
+order: accept/reject interleaved in seeded random order
+python ML-KEM-512 accept: n=100 mean=11623362ns median=11310366ns stdev=1141122ns p95=12730109ns p99=18433786ns min=10997221ns max=18597331ns
+python ML-KEM-512 reject: n=100 mean=11751746ns median=11345088ns stdev=1443465ns p95=13166342ns p99=18846034ns min=11037622ns max=20156498ns
+python ML-KEM-512 diff (accept-reject): mean=-128384ns median=-34722ns 95% CI [-489032, +232264]ns 95% CI half-width (1.96*SE)=360648ns -> NO MEASURABLE DIFFERENCE
+python ML-KEM-768 accept: n=100 mean=17576187ns median=16143244ns stdev=3447479ns p95=25852915ns p99=28401615ns min=15770945ns max=32360447ns
+python ML-KEM-768 reject: n=100 mean=17456824ns median=16201996ns stdev=3481928ns p95=24963782ns p99=30930083ns min=15680109ns max=36270617ns
+python ML-KEM-768 diff (accept-reject): mean=+119362ns median=-58753ns 95% CI [-841016, +1079741]ns 95% CI half-width (1.96*SE)=960379ns -> NO MEASURABLE DIFFERENCE
+python ML-KEM-1024 accept: n=100 mean=22143804ns median=21896636ns stdev=969087ns p95=23345026ns p99=26614386ns min=21384097ns max=28243938ns
+python ML-KEM-1024 reject: n=100 mean=22035261ns median=21886830ns stdev=548149ns p95=23208321ns p99=23808781ns min=21263787ns max=23857434ns
+python ML-KEM-1024 diff (accept-reject): mean=+108542ns median=+9805ns 95% CI [-109679, +326763]ns 95% CI half-width (1.96*SE)=218221ns -> NO MEASURABLE DIFFERENCE
+--- binary check: binary-check/run_mlkem_native_1024 ---
+poly_frommsg functions found: ['PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg']
+PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg @ 0x6d10: 81 instructions, 1 conditional/unconditional branches, 0 cmov
+  branch: 6e06:	0f 85 4c ff ff ff    	jne    6d58 <PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg+0x48>
+    branch at 6e06 targets 6d58 (BACKWARD); condition: cmp    %rdx,%r12
+    VERIFIED fixed-trip loop: %rdx advances by +$0x10 per iteration (no other write to it in the body); bound %r12 = %rdi+512 (incoming + constant); counter starts at %rdi (incoming); bound - start = +512 (constant); 32 trips
+  OK: no secret-dependent branch in PQCP_MLKEM_NATIVE_MLKEM1024_poly_frommsg @ 0x6d10 (every conditional branch verified as a fixed-trip loop bound)
+RESULT: PASS
+run_all: d_timing PASS
+===== e_kma_probe =====
+Lab key-mismatch probe (Shao et al. baseline-comparison, CPA setting)
+CBD eta1=3 distribution over {-3..3}: {-3: 0.0156, -2: 0.0938, -1: 0.2344, 0: 0.3125, 1: 0.2344, 2: 0.0938, 3: 0.0156}
+entropy H = 2.3334 bits/coefficient; Huffman expected length = 2.3750 queries/coefficient (lower bound on queries)
+static key: ML-KEM-512, seed d=00..1f, z=a5*32 (lab key only)
+Part 1 (CPA oracle): recovered 256/256 coefficients of s[0], wrong=0, recovery queries=624, total oracle queries=625 (recovery + 1 baseline), queries/coefficient=2.438 (recovery queries only), queries/bit=1.045 (Huffman bound 2.375 queries/coefficient, entropy 2.333 bits)
+Part 2 (CCA decapsulation, FO on): 5/5 coefficient probes yielded 5 distinct outputs (all J(z||c)); the equality comparison reveals nothing
+Part 3 (fresh key per query): recovered values agreed with the baseline key's true coefficients on 6/32 coefficients (chance expectation 7.5: the all-different path always guesses -1, and -1 has CBD probability 15/64; the oracle answers refer to a different secret on every query, so no coefficient is actually recovered)
+RESULT: PASS
+run_all: e_kma_probe PASS
+===== f_caller_misuse =====
+Caller-misuse scenarios (ML-KEM-768/512, clean-room harness)
+=== Scenario 1: no key confirmation ===
+Alice encapsulates: K_alice = b83e7f23b33f909715c7a50b0d4b1f6684d53e1f4b9056f803b29f058ccb5566
+Bob decapsulates swapped ct: K_bob = b643cf96bcb7dc6519c31796a67b5d9954bfe7006532df710575aca11f37c655
+keys agree: False
+WITHOUT key confirmation: both sides proceed; Alice's MAC over the transcript: f164551b88e91745848a6a6ffa53c9d4
+                          Bob's MAC over the transcript: 577ab8912e75d1812b7c51e00f004d82
+  -> application data encrypted under different keys; the mismatch surfaces only when the peer's data fails to authenticate (or never, if nothing is authenticated).
+WITH key confirmation: Alice sends MAC(K_alice, transcript); Bob checks it against MAC(K_bob, transcript) BEFORE sending application data.
+  -> confirmation FAILS (expected: keys differ); mismatch caught immediately, no application data flows.
+=== Scenario 2: logging decapsulation outcomes ===
+  LOG: decaps ct=630d9d9fbf675e28... outcome=ACCEPT
+  LOG: decaps ct=620d9d9fbf675e28... outcome=REJECT
+  LOG: decaps ct=630d9d9fbf675e28... outcome=ACCEPT
+  -> the attacker learns, per query, whether their crafted ciphertext was a valid encryption of its decrypted message. That accept/reject bit is one ciphertext-validity bit per query. That is the whole of what this transcript shows: it does not show what further attacks this bit could or could not power.
+=== Scenario 3: retrying a rejected ciphertext ===
+  retry 1: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 2: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 3: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 4: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 5: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  all five identical: True (deterministic rejection: FIPS 203 section 6.3, decapsulation uses no randomness)
+  retry yields the valid key K=4ab3ef52cdfa1988cd4ab9b419eb6128423fed592278cd4b9733daf08814c38f: False
+  correct recovery: fresh encapsulation -> decaps = d63680e92c0bca92f44bfb7d15eae2ecb7fec2bcacd1ddc5ca6c2bcb25166611, matches K2: True
+RESULT: transcripts complete
+run_all: f_caller_misuse PASS
+===== g_fo_detector =====
+Missing-FO-check detector (adversarial ciphertexts that decrypt to a chosen message but fail re-encryption)
+ML-KEM-512: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-768: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-1024: adversarial cts=10, correct impl rejected with exact K-bar=10, neutered impl returned K_true (DETECTED)=10
+  round-trip control: correct impl=True, neutered impl=True (both pass -- the skipped check is invisible to correctness tests)
+ML-KEM-1024 partial-compare (first 1536 bytes) control: tail mutations accepted=23/32 (correct full-length comparator accepts 0/32 -- see script (b))
+RESULT: PASS
+run_all: g_fo_detector PASS
+===== pycryptodome_crosscheck =====
+PyCryptodome cross-check for the clean-room ML-KEM harness
+PyCryptodome version: 4.3.0
+  [PASS] ML-KEM-512 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-512 keygen dk byte-exact
+  [PASS] ML-KEM-512 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-512 PyCryptodome encaps -> clean-room decaps, same K
+  [PASS] ML-KEM-768 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-768 keygen dk byte-exact
+  [PASS] ML-KEM-768 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-768 PyCryptodome encaps -> clean-room decaps, same K
+  [PASS] ML-KEM-1024 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-1024 keygen dk byte-exact
+  [PASS] ML-KEM-1024 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-1024 PyCryptodome encaps -> clean-room decaps, same K
+checks passed: 12
+checks failed: 0
+RESULT: PASS
+run_all: pycryptodome_crosscheck PASS
+===== binary_check_fixtures =====
+test_checker: fixed_immediate_bound PASS (expected verify, got verify)
+test_checker: fixed_register_bound PASS (expected verify, got verify)
+test_checker: bound_from_memory PASS (expected finding, got finding)
+test_checker: jrcxz_message PASS (expected finding, got finding)
+test_checker: counter_overwrite PASS (expected finding, got finding)
+test_checker: condition_memory_operand PASS (expected finding, got finding)
+test_checker: partial_register_jrcxz PASS (expected finding, got finding)
+test_checker: call_clobbers_counter PASS (expected finding, got finding)
+test_checker: notrack_indirect_call PASS (expected finding, got finding)
+test_checker: rep_movsb_clobbers_rcx PASS (expected finding, got finding)
+test_checker: rep_cmpsb_clobbers_rcx PASS (expected finding, got finding)
+test_checker: prefixed_nop_fixed_loop PASS (expected verify, got verify)
+test_checker: duplicate_unsafe_first PASS (expected finding, got finding)
+test_checker: duplicate_benign_first PASS (expected finding, got finding)
+test_checker: same_address_ambiguous PASS (expected finding, got finding)
+test_checker: imul_one_operand_message PASS (expected finding, got finding)
+test_checker: imul_one_operand_memory PASS (expected finding, got finding)
+test_checker: imul_one_operand_register PASS (expected finding, got finding)
+test_checker: imul_two_operand_fixed PASS (expected verify, got verify)
+test_checker: imul_three_operand_fixed PASS (expected verify, got verify)
+test_checker: 20 passed, 0 failed
+run_all: binary_check_fixtures PASS
+run_all: 9 passed, 0 failed

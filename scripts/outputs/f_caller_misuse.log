@@ -1,0 +1,25 @@
+Caller-misuse scenarios (ML-KEM-768/512, clean-room harness)
+=== Scenario 1: no key confirmation ===
+Alice encapsulates: K_alice = b83e7f23b33f909715c7a50b0d4b1f6684d53e1f4b9056f803b29f058ccb5566
+Bob decapsulates swapped ct: K_bob = b643cf96bcb7dc6519c31796a67b5d9954bfe7006532df710575aca11f37c655
+keys agree: False
+WITHOUT key confirmation: both sides proceed; Alice's MAC over the transcript: f164551b88e91745848a6a6ffa53c9d4
+                          Bob's MAC over the transcript: 577ab8912e75d1812b7c51e00f004d82
+  -> application data encrypted under different keys; the mismatch surfaces only when the peer's data fails to authenticate (or never, if nothing is authenticated).
+WITH key confirmation: Alice sends MAC(K_alice, transcript); Bob checks it against MAC(K_bob, transcript) BEFORE sending application data.
+  -> confirmation FAILS (expected: keys differ); mismatch caught immediately, no application data flows.
+=== Scenario 2: logging decapsulation outcomes ===
+  LOG: decaps ct=630d9d9fbf675e28... outcome=ACCEPT
+  LOG: decaps ct=620d9d9fbf675e28... outcome=REJECT
+  LOG: decaps ct=630d9d9fbf675e28... outcome=ACCEPT
+  -> the attacker learns, per query, whether their crafted ciphertext was a valid encryption of its decrypted message. That accept/reject bit is one ciphertext-validity bit per query. That is the whole of what this transcript shows: it does not show what further attacks this bit could or could not power.
+=== Scenario 3: retrying a rejected ciphertext ===
+  retry 1: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 2: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 3: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 4: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  retry 5: K' = fbc9eae0933a6142b21d8d50d81fa7b045223841e8da5492023645391391ed05
+  all five identical: True (deterministic rejection: FIPS 203 section 6.3, decapsulation uses no randomness)
+  retry yields the valid key K=4ab3ef52cdfa1988cd4ab9b419eb6128423fed592278cd4b9733daf08814c38f: False
+  correct recovery: fresh encapsulation -> decaps = d63680e92c0bca92f44bfb7d15eae2ecb7fec2bcacd1ddc5ca6c2bcb25166611, matches K2: True
+RESULT: transcripts complete

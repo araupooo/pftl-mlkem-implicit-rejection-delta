@@ -1,0 +1,14 @@
+Tail-mutation sweep: every byte position, low bit flipped
+Correct comparator: full-length FIPS 203 Alg. 18 step 9
+ML-KEM-512: ct_len=768 positions tested=768 rejected=768 accepted=0 wrong=0
+  CONTROL NEON-half ML-KEM-512: accepted positions=333, of which in unchecked tail (>=384): 333 (first 5: [384, 385, 387, 388, 389])
+  DETECTOR OK: NEON control accepts 333 tail mutations on ML-KEM-512 (unchecked tail starts at byte 384)
+ML-KEM-768: ct_len=1088 positions tested=1088 rejected=1088 accepted=0 wrong=0
+  CONTROL NEON-half ML-KEM-768: accepted positions=461, of which in unchecked tail (>=544): 461 (first 5: [544, 545, 547, 548, 549])
+  DETECTOR OK: NEON control accepts 461 tail mutations on ML-KEM-768 (unchecked tail starts at byte 544)
+ML-KEM-1024: ct_len=1568 positions tested=1568 rejected=1568 accepted=0 wrong=0
+  CONTROL AVX2-tail-1536 ML-KEM-1024: accepted positions=24, of which in unchecked tail (>=1536): 24 (first 5: [1537, 1538, 1539, 1540, 1542])
+  CONTROL NEON-half ML-KEM-1024: accepted positions=571, of which in unchecked tail (>=784): 571 (first 5: [784, 786, 787, 788, 790])
+  DETECTOR OK: AVX2 control accepts 24 tail mutations (bytes 1536-1567); correct comparator accepts none there
+  DETECTOR OK: NEON control accepts 571 tail mutations on ML-KEM-1024 (unchecked tail starts at byte 784)
+RESULT: PASS

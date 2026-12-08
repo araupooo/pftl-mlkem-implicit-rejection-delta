@@ -1,0 +1,17 @@
+PyCryptodome cross-check for the clean-room ML-KEM harness
+PyCryptodome version: 4.3.0
+  [PASS] ML-KEM-512 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-512 keygen dk byte-exact
+  [PASS] ML-KEM-512 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-512 PyCryptodome encaps -> clean-room decaps, same K
+  [PASS] ML-KEM-768 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-768 keygen dk byte-exact
+  [PASS] ML-KEM-768 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-768 PyCryptodome encaps -> clean-room decaps, same K
+  [PASS] ML-KEM-1024 keygen ek byte-exact (seed d=00..1f, z=a5*32)
+  [PASS] ML-KEM-1024 keygen dk byte-exact
+  [PASS] ML-KEM-1024 clean-room encaps -> PyCryptodome decaps, same K
+  [PASS] ML-KEM-1024 PyCryptodome encaps -> clean-room decaps, same K
+checks passed: 12
+checks failed: 0
+RESULT: PASS

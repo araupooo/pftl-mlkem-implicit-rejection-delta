@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ML-KEM Implicit-Rejection Assessment Delta — Results</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 0.3em 0.6em; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+code { background: #f0f0f0; padding: 0 0.2em; }
+.note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.6em 1em; }
+</style>
+</head>
+<body>
+<h1>ML-KEM Implicit-Rejection Assessment Delta</h1>
+<p>Decapsulation failure modes, input validation, timing, and
+key-mismatch analysis, with runnable scripts. Full assessment:
+<a href="assessment-report.md">assessment-report.md</a>. Every claim
+maps to evidence in <a href="claim-evidence-index.md">claim-evidence-index.md</a>;
+reproduction steps in <a href="fresh-clone-repro.md">fresh-clone-repro.md</a>.</p>
+<p>Measured 8 Dec 2026 on the build host (AMD EPYC 9D25, Python 3.12.3,
+gcc 13.3.0). Unedited logs: <code>scripts/outputs/</code>.</p>
+
+<h2>Headline results</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Byte-exact KAT verification, accept + reject paths (a)</td><td>9,720 checks, 0 failed</td></tr>
+<tr><td>ACVP VAL decapsulation cases that are reject cases</td><td>15 of 30 (expected k == J(z&#8214;c))</td></tr>
+<tr><td>Tail-mutation sweep, every byte position (b)</td><td>3,424 / 3,424 rejected; 0 accepted</td></tr>
+<tr><td>WolfSSL-class detector control (b)</td><td>AVX2-style comparator accepts 24/32 tail mutations; NEON-style 333&#8211;571</td></tr>
+<tr><td>&#167;7.2/&#167;7.3 input-check battery (c)</td><td>0 invalid keys accepted (clean-room, PyCryptodome 4.3.0, liboqs 0.16.0)</td></tr>
+<tr><td>Accept-vs-reject timing, liboqs (d)</td><td>No measurable difference; medians identical; 95% CIs include zero</td></tr>
+<tr><td>Binary check, poly_frommsg (d)</td><td>1 conditional branch: fixed-trip loop branch only; per-bit selection branchless</td></tr>
+<tr><td>Key-mismatch probe, CPA setting (e)</td><td>256/256 coefficients recovered, 625 oracle queries total (624 recovery + 1 baseline), 2.438 recovery queries/coefficient vs Huffman bound 2.375</td></tr>
+<tr><td>Key-mismatch probe, CCA setting (e)</td><td>Oracle blind: 5/5 probes yield distinct J(z&#8214;c) outputs</td></tr>
+<tr><td>Key-mismatch probe, ephemeral keys (e)</td><td>Chance-level agreement, 6/32 (expected 7.5)</td></tr>
+<tr><td>Caller-misuse transcripts (f)</td><td>3 scenarios run; 5 identical outputs on retry (deterministic rejection)</td></tr>
+<tr><td>Missing-FO-check detector (g)</td><td>30/30 adversarial ciphertexts detected; round-trip passes on both implementations</td></tr>
+</table>
+
+<h2>Failure-mode cases covered</h2>
+<ul>
+<li>wolfSSL incomplete FO ciphertext comparison (CVE-2026-10097, CVE-2026-6330)</li>
+<li>KyberSlash secret-dependent division timing (TCHES 2025)</li>
+<li>RUSTSEC-2026-0585: missing FIPS 203 &#167;7.2/&#167;7.3 checks</li>
+<li>Shao et al.: Huffman-optimal key-mismatch attacks (ESORICS 2026)</li>
+<li>Clang poly_frommsg secret-dependent branch (CVE-2024-37880)</li>
+<li>Verifiable Decapsulation: the skipped check is invisible (ePrint 2025/450)</li>
+</ul>
+
+<h2>Code audit</h2>
+<p>PQClean <code>kem.c</code> / <code>verify.c</code> (master snapshot,
+8 Dec 2026): full-length constant-time comparison, branchless cmov,
+no input checks. liboqs main: pure dispatcher to mlkem-native, no
+validation of its own. mlkem-native commit
+<code>27601903</code> (blob-verified): full-length
+<code>mlk_ct_memcmp</code>, K&#772; = J(z&#8214;c), cmov select,
+<code>poly_frommsg</code> with value barrier.</p>
+
+<div class="note"><strong>Scope note.</strong> The key-mismatch probe is
+a laboratory measurement on the harness's own keys. The Das ePrint
+2026/1682 exact recovery figures, the H&#246;velmanns &amp; Kudinov
+proof details, and the Shao et al. query-count tables were not
+verifiable from this environment and are listed as not verified in
+&#167;10 of the report, not asserted.</div>
+
+<p>Reproduce: <code>cd scripts &amp;&amp; ./run_all.sh</code> — see
+<a href="fresh-clone-repro.md">fresh-clone-repro.md</a>.</p>
+</body>
+</html>

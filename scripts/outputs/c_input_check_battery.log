@@ -1,0 +1,11 @@
+FIPS 203 section 7.2 / 7.3 input-check battery
+vectors dir: ../vectors
+liboqs-python faulthandler is disabled
+PyCryptodome / liboqs are optional here; they are exercised when importable (e.g. under the earlier pack's venv).
+  liboqs valid-key control ML-KEM-512: 133/133 valid eks accepted
+ML-KEM-512: invalid_ek=128 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=7 not_rejected=0
+  liboqs valid-key control ML-KEM-768: 133/133 valid eks accepted
+ML-KEM-768: invalid_ek=132 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=8 not_rejected=0
+  liboqs valid-key control ML-KEM-1024: 133/133 valid eks accepted
+ML-KEM-1024: invalid_ek=136 cleanroom_accepted=0 pycryptodome_accepted=0 liboqs_accepted=0 | valid_ek=133 cleanroom_false_reject=0 liboqs_accept_valid=133 | invalid_dk/ct=6 cleanroom_accepted=0 valid_decaps=3 wrong=0 | malleable rejected=9 not_rejected=0
+RESULT: PASS (clean-room checks)

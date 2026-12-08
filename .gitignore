@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# Locally built binary-check artefact (see fresh-clone-repro.md §4);
+# not shipped.
+scripts/binary-check/run_mlkem_native_1024
+# Binary-checker fixture build artefacts (see
+# scripts/binary-check/fixtures/test_checker.sh); not shipped.
+scripts/binary-check/fixtures/*.so
+scripts/binary-check/fixtures/*.out
+scripts/binary-check/fixtures/*.o
