@@ -31,7 +31,7 @@ jobs:
           # above, so the liboqs backend must actually run -- a skip
           # (missing import) or a failure during measurement must fail
           # the job, not silently pass.
-          ./run_all.sh --require-liboqs 2>&1 | tee outputs/run_all.log
+          sh run_all.sh --require-liboqs 2>&1 | tee outputs/run_all.log
       - name: Upload unedited logs
         if: always()
         uses: actions/upload-artifact@v4
