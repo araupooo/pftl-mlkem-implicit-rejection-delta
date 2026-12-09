@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify vendored vectors
+        run: |
+          cd vectors
+          sha256sum -c SHA256SUMS.txt
+      - name: Install optional cross-check libraries
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pycryptodome==4.3.0 liboqs-python==0.16.0.2
+      - name: Run the suite (scripts (a)-(g) + cross-check + fixture test)
+        run: |
+          set -o pipefail
+          cd scripts
+          # --require-liboqs: liboqs-python is installed in the step
+          # above, so the liboqs backend must actually run -- a skip
+          # (missing import) or a failure during measurement must fail
+          # the job, not silently pass.
+          ./run_all.sh --require-liboqs 2>&1 | tee outputs/run_all.log
+      - name: Upload unedited logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-logs
+          path: scripts/outputs/
+          if-no-files-found: error
+  pages:
+    needs: assess
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
