@@ -6,7 +6,7 @@
 # "N passed, 0 failed" line is true of the combined log, not just of
 # scripts (a)-(g). (An earlier version ran only the 7 scripts while
 # the cross-check and fixtures lived in separate logs.)
-# Usage: cd scripts && ./run_all.sh [extra args passed to d_timing.py]
+# Usage: cd scripts && sh run_all.sh [extra args passed to d_timing.py]
 # Exit 0 iff every section exits 0. All output is printed unedited;
 # pipe through tee to capture the combined log.
 set -u

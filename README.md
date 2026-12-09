@@ -82,7 +82,7 @@ re-proving them.
 ```sh
 cd scripts
 set -o pipefail
-./run_all.sh 2>&1 | tee outputs/run_all.log
+sh run_all.sh 2>&1 | tee outputs/run_all.log
 ```
 
 (`set -o pipefail` matters: without it, `tee`'s exit status masks a
